@@ -1,8 +1,7 @@
 # LiDAR Dynamic Object Classification
 
 Capstone project: adapting the spatiotemporal-normal dynamic object detector of
-Falque et al. (2023) to the UTS LiDAR rig (Ouster OS1-16 + Intel RealSense D435-family
-camera), extending it with tracking and classification, and validating it against an
+Falque et al. (2023) to the UTS LiDAR rig , extending it with tracking and classification, and validating it against an
 RGB-D reference.
 
 ## Repository layout
@@ -14,8 +13,7 @@ RGB-D reference.
 | `ros_package/cfg/` | Detector parameters (LiDAR and camera), identity and camera-to-LiDAR transforms |
 | `classifier/` | `train_classifier_v2.py` (PointNet training, fold-based split), `cluster_tracker_ml.py` (ML tracker node) |
 | `calibration/` | `calib_tools.py`: extract / icp / score / planes |
-| `evaluation/` | `compare_detections.py` (benchmark) and `synthetic_test/` (known-outcome test recordings) |
-| `figures/` | Report figures |
+| `evaluation/` | `compare_detections.py` (benchmark) |
 
 The detection core (`dynamic_detector`, `upsampling`) is from the original
 UTS-RI `dynamic_object_detection` repository and is not modified here.
