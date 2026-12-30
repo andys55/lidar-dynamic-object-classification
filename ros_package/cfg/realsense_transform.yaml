@@ -1,0 +1,6 @@
+# T_lidar_camera from ICP calibration (calib_final): maps RealSense optical-frame
+# points into the Ouster LiDAR frame. Row-major 4x4.
+transform: [0.06646, -0.06477, -0.99568,  0.12428,
+            0.99664,  0.05213,  0.06313, -0.15398,
+            0.04782, -0.99654,  0.06802, -0.20660,
+            0.0,      0.0,      0.0,      1.0]

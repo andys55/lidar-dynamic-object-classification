@@ -1,0 +1,34 @@
+<launch>
+  <!-- Conditions RealSense depth data for the LiDAR-designed detector.
+       Feeds /pointcloud; play the camera bag WITHOUT remapping its topic. -->
+
+  <!-- 30 Hz -> 10 Hz, so the detector's frame window spans a sensible time -->
+  <node pkg="topic_tools" type="throttle" name="cam_throttle"
+        args="messages /camera/camera/depth/color/points 10 /cam/throttled" />
+
+  <node pkg="nodelet" type="nodelet" name="cam_filter_manager" args="manager" output="screen" />
+
+  <!-- keep 0.3-5 m depth (z is forward in the camera optical frame), 5 cm voxels -->
+  <node pkg="nodelet" type="nodelet" name="cam_voxel"
+        args="load pcl/VoxelGrid cam_filter_manager" output="screen">
+    <remap from="~input" to="/cam/throttled" />
+    <remap from="~output" to="/cam/voxel" />
+    <rosparam>
+      leaf_size: 0.05
+      filter_field_name: z
+      filter_limit_min: 0.3
+      filter_limit_max: 5.0
+    </rosparam>
+  </node>
+
+  <!-- drop isolated points (flying pixels at depth edges) -->
+  <node pkg="nodelet" type="nodelet" name="cam_outliers"
+        args="load pcl/StatisticalOutlierRemoval cam_filter_manager" output="screen">
+    <remap from="~input" to="/cam/voxel" />
+    <remap from="~output" to="/pointcloud" />
+    <rosparam>
+      mean_k: 20
+      stddev: 1.0
+    </rosparam>
+  </node>
+</launch>

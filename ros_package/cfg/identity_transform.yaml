@@ -1,0 +1,5 @@
+# Stationary LiDAR: no transform (row-major 4x4)
+transform: [1, 0, 0, 0,
+            0, 1, 0, 0,
+            0, 0, 1, 0,
+            0, 0, 0, 1]
